@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>MPS – инструменти за твоя интернет</title>
+<meta name="description" content="MPS: тест на скоростта, стабилност на връзката, информация за мрежата, DNS проверка и история на тестовете.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{--bg:#eef2f8;--surface:#fff;--ink:#0a1020;--muted:#4a5670;--line:#d3dbe9;--track:#dbe3f1;--blue:#2f63e8;--amber:#e08a00;--ok:#14935a;--bad:#d6383d;--btn-ink:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b16;--surface:#0f1730;--ink:#eef3ff;--muted:#9eacc9;--line:#1f2b4d;--track:#1a2547;--blue:#5b8cff;--amber:#ffb020;--ok:#3ddc97;--bad:#ff6b70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070b16;--surface:#0f1730;--ink:#eef3ff;--muted:#9eacc9;--line:#1f2b4d;--track:#1a2547;--blue:#5b8cff;--amber:#ffb020;--ok:#3ddc97;--bad:#ff6b70;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 Onest,system-ui,Arial,sans-serif;min-height:100vh}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:12px}
+.logo{font:800 1.5rem Unbounded,Onest,sans-serif;letter-spacing:-.02em}.logo i{font-style:normal;color:var(--blue)}
+.dot{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--muted)}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ok)}.dot.off::before{background:var(--bad)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 14px;max-width:860px;margin:0 auto;scrollbar-width:none}
+nav button{flex:none;background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:700 .95rem Onest,sans-serif;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:var(--btn-ink)}
+h1{font:800 clamp(1.7rem,5.5vw,2.6rem)/1.12 Unbounded,Onest,sans-serif;margin:10px 0 10px;letter-spacing:-.02em}
+h2{font:800 1.15rem Unbounded,Onest,sans-serif;margin:32px 0 12px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:56ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 18px;text-align:center}
+svg.g{width:100%;max-width:400px;height:auto;display:block;margin:0 auto}
+.track,.fill{fill:none;stroke-width:18;stroke-linecap:round}.track{stroke:var(--track)}
+.fill{stroke:var(--blue);stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .25s linear}
+.val{font:800 clamp(2.8rem,12vw,4.6rem)/1 Unbounded,Onest,sans-serif;letter-spacing:-.03em;margin-top:-60px;position:relative}
+.val small{font:500 1rem Onest,sans-serif;color:var(--muted);margin-left:6px;letter-spacing:0}
+.verdict{font-weight:700;font-size:1.2rem;margin:12px 0 4px}.note{color:var(--muted);margin:0 auto 18px;max-width:46ch;font-size:.97rem;min-height:1.5em}
+button.go,button.sec{font:700 1.05rem Onest,sans-serif;border-radius:12px;padding:14px 30px;cursor:pointer;border:0}
+button.go{background:var(--blue);color:var(--btn-ink)}button.go:disabled{opacity:.6;cursor:progress}
+button.sec{background:none;border:2px solid var(--line);color:var(--ink);padding:10px 18px;font-size:.95rem}
+.units{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden;margin:0 10px 12px 0;vertical-align:middle}
+.units button{background:none;border:0;color:var(--muted);font:700 .95rem Onest,sans-serif;padding:8px 16px;cursor:pointer}
+.units button[aria-pressed="true"]{background:var(--blue);color:var(--btn-ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat span{display:block;color:var(--muted);font-size:.9rem}.stat b{font:700 1.3rem Unbounded,Onest,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.stat.now{border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:500}
+.chip.y::before{content:"✓ ";color:var(--ok);font-weight:700}.chip.n::before{content:"✕ ";color:var(--bad);font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;margin:14px 0}
+.bars i{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:3px}.bars i.m{background:var(--amber)}.bars i.x{background:var(--bad);height:100%!important;opacity:.5}
+dl{display:grid;grid-template-columns:minmax(110px,max-content) 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0}
+dt,dd{margin:0;padding:11px 14px;background:var(--surface)}dt{color:var(--muted)}dd{font-weight:500;overflow-wrap:anywhere}
+input[type=text],select{font:500 1rem Onest,sans-serif;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:11px 14px;min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.row input{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
+.scroll{overflow-x:auto}.empty{color:var(--muted)}
+footer{padding:36px 0 28px;color:var(--muted);font-size:.92rem}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">MPS<i>.</i></div><div class="dot" id="st">Онлайн</div></div></header>
+<nav role="tablist" aria-label="Инструменти">
+<button role="tab" data-t="speed" aria-selected="true">Скорост</button>
+<button role="tab" data-t="stab" aria-selected="false">Стабилност</button>
+<button role="tab" data-t="net" aria-selected="false">Моята връзка</button>
+<button role="tab" data-t="dns" aria-selected="false">DNS</button>
+<button role="tab" data-t="hist" aria-selected="false">История</button>
+</nav>
+<main class="wrap">
+
+<section id="t-speed">
+<h1>Колко бърз е твоят интернет?</h1>
+<p class="lead">Измерваме пинг, изтегляне и качване. Отнема около 20 секунди.</p>
+<div class="card" aria-live="polite">
+<svg class="g" viewBox="0 0 280 160" role="img" aria-label="Измервателен уред"><path class="track" d="M20 140 A120 120 0 0 1 260 140" pathLength="100"/><path class="fill" id="fill" d="M20 140 A120 120 0 0 1 260 140" pathLength="100"/></svg>
+<div class="val"><span id="mbps">0</span><small id="ul">Mbps</small></div>
+<div class="verdict" id="vd">Готов за тест</div>
+<p class="note" id="nt">Затвори другите изтегляния и стрийминг за по-точен резултат.</p>
+<div class="units" role="group" aria-label="Мерна единица"><button type="button" data-u="mbps" aria-pressed="true">Mbps</button><button type="button" data-u="mbs" aria-pressed="false">MB/s</button></div>
+<button class="go" id="go" type="button">Започни теста</button>
+</div>
+<div class="stats">
+<div class="stat" id="s-ping"><span>Пинг</span><b id="r-ping">–</b></div>
+<div class="stat" id="s-jit"><span>Колебание</span><b id="r-jit">–</b></div>
+<div class="stat" id="s-down"><span>Изтегляне</span><b id="r-down">–</b></div>
+<div class="stat" id="s-up"><span>Качване</span><b id="r-up">–</b></div>
+</div>
+<div id="fit" hidden><h2>Става ли за…</h2><div class="chips" id="chips"></div><p style="margin-top:16px"><button class="sec" id="copy" type="button">Копирай резултата</button></p></div>
+</section>
+
+<section id="t-stab" hidden>
+<h1>Стабилна ли е връзката?</h1>
+<p class="lead">30 бързи проверки една след друга. Показват колебания и загубени отговори, които личат в игри и видео разговори.</p>
+<button class="go" id="stgo" type="button">Провери стабилността</button>
+<div class="bars" id="bars" aria-label="Графика на пинга"></div>
+<div class="stats">
+<div class="stat"><span>Среден пинг</span><b id="a-avg">–</b></div>
+<div class="stat"><span>Най-бърз / най-бавен</span><b id="a-mm">–</b></div>
+<div class="stat"><span>Колебание</span><b id="a-jit">–</b></div>
+<div class="stat"><span>Загубени</span><b id="a-loss">–</b></div>
+</div>
+<p class="note" id="a-v" style="margin-top:14px;text-align:left"></p>
+</section>
+
+<section id="t-net" hidden>
+<h1>Информация за връзката</h1>
+<p class="lead">Какво виждат сайтовете за теб и твоето устройство.</p>
+<h2 style="margin-top:0">Публична мрежа</h2>
+<dl id="ipinfo"><dt>Зареждам…</dt><dd></dd></dl>
+<p style="margin-top:12px"><button class="sec" id="cip" type="button">Копирай IP адреса</button></p>
+<h2>Това устройство</h2>
+<dl id="devinfo"></dl>
+</section>
+
+<section id="t-dns" hidden>
+<h1>DNS проверка</h1>
+<p class="lead">Виж към кой адрес сочи един домейн и колко бързо отговарят два публични DNS сървъра.</p>
+<div class="row">
+<input type="text" id="dom" value="google.com" aria-label="Домейн" autocapitalize="none" spellcheck="false">
+<select id="dty" aria-label="Тип запис"><option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>NS</option></select>
+<button class="go" id="dgo" type="button" style="padding:11px 24px">Провери</button>
+</div>
+<div id="dres"></div>
+</section>
+
+<section id="t-hist" hidden>
+<h1>История на тестовете</h1>
+<p class="lead">Последните ти резултати. Пазят се само в този браузър.</p>
+<div id="hbox"></div>
+<p style="margin-top:14px"><button class="sec" id="hclr" type="button">Изчисти историята</button></p>
+</section>
+
+</main>
+<footer><div class="wrap" style="padding:0 20px">© 2026 MPS. Тестовете ползват Cloudflare, ipwho.is и публичните DNS на Cloudflare и Google. Нищо не се праща на нас.</div></footer>
+
+<script>
+(function(){
+var BASE='https://speed.cloudflare.com/',$=function(i){return document.getElementById(i)},unit='mbps',cur=0,R={},H=[];
+try{H=JSON.parse(localStorage.getItem('mps_h')||'[]')}catch(e){}
+function save(){try{localStorage.setItem('mps_h',JSON.stringify(H.slice(0,30)))}catch(e){}}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function conv(v){return unit==='mbps'?v:v/8}function unl(){return unit==='mbps'?'Mbps':'MB/s'}
+function fm(v){var c=conv(v);return (c>=100?Math.round(c):c.toFixed(1))+' '+unl()}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* табове */
+var tabs=document.querySelectorAll('nav button');
+tabs.forEach(function(b){b.addEventListener('click',function(){
+ tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');$('t-'+x.dataset.t).hidden=x!==b});
+ if(b.dataset.t==='net'&&!$('ipinfo').dataset.done)loadNet();
+ if(b.dataset.t==='hist')renderHist();
+})});
+
+/* скорост */
+function gauge(v){var p=Math.min(Math.log10(v+1)/3,1)*100,c=conv(v);cur=v;$('fill').style.strokeDashoffset=100-p;$('mbps').textContent=c>=100?Math.round(c):c.toFixed(1)}
+function mark(id){['ping','jit','down','up'].forEach(function(k){$('s-'+k).classList.remove('now')});if(id)$('s-'+id).classList.add('now')}
+async function ping(){var t=[];for(var i=0;i<10;i++){var s=performance.now();await fetch(BASE+'__down?bytes=0&r='+Math.random(),{cache:'no-store'});t.push(performance.now()-s)}t.shift();var j=0;for(var k=1;k<t.length;k++)j+=Math.abs(t[k]-t[k-1]);var so=t.slice().sort(function(a,b){return a-b});return{ping:so[so.length>>1],jitter:j/(t.length-1)}}
+async function down(){
+ var ctrl=new AbortController(),t0=performance.now(),total=0,m=null,last=0,done=false,err='';
+ var timer=setTimeout(function(){done=true;ctrl.abort()},8000);
+ async function stream(){while(!done){try{var r=await fetch(BASE+'__down?bytes=25000000&r='+Math.random(),{cache:'no-store',signal:ctrl.signal});if(!r.ok){err='HTTP '+r.status;return}
+  if(r.body&&r.body.getReader){var rd=r.body.getReader();for(;;){var x=await rd.read();if(x.done)break;total+=x.value.length}}else{total+=(await r.arrayBuffer()).byteLength}}catch(e){if(!done)err=(e&&e.message)||String(e);return}}}
+ var tick=setInterval(function(){var el=performance.now()-t0;if(el>1500&&!m)m={t:el,b:total};last=m?(total-m.b)*8/((el-m.t)/1000)/1e6:total*8/(el/1000)/1e6;gauge(last)},200);
+ await Promise.all([stream(),stream(),stream(),stream()]);clearTimeout(timer);clearInterval(tick);
+ if(!total)throw new Error(err||'няма данни');return last}
+function up(){return new Promise(function(res,rej){
+ var t0=performance.now(),ld=[0,0,0,0],m=null,last=0,done=false,xs=[],blob=new Blob([new Uint8Array(5000000)]);
+ function send(i){if(done)return;var x=new XMLHttpRequest(),pv=0;xs.push(x);x.open('POST',BASE+'__up');x.upload.onprogress=function(e){ld[i]+=e.loaded-pv;pv=e.loaded};x.onload=function(){send(i)};x.send(blob)}
+ for(var i=0;i<4;i++)send(i);
+ var tick=setInterval(function(){var el=performance.now()-t0,tot=ld.reduce(function(a,b){return a+b},0);
+  if(el>1000&&!m)m={t:el,b:tot};last=m?(tot-m.b)*8/((el-m.t)/1000)/1e6:tot*8/(el/1000)/1e6;gauge(last);
+  if(el>=6000){done=true;clearInterval(tick);xs.forEach(function(x){try{x.abort()}catch(e){}});tot?res(last):rej(new Error('качването не тръгна'))}},200)})}
+function verdict(d){if(d<5)return['Бавна връзка','Ще се мъчат видео разговори и стрийминг.'];if(d<30)return['Добра връзка','Достатъчна за сайтове, музика и HD видео.'];if(d<100)return['Много добра връзка','Върви гладко на няколко устройства едновременно.'];return['Отлична връзка','Подходяща за 4K, игри и големи изтегляния.']}
+function fit(){
+ var d=R.d,u=R.u,p=R.p,items=[['HD видео',d>=5],['4K стрийминг',d>=25],['Видео разговори',d>=4&&u>=3],['Онлайн игри',p<=60&&d>=10],['Работа от вкъщи',d>=25&&u>=5],['Големи изтегляния',d>=100]];
+ $('chips').innerHTML=items.map(function(i){return'<span class="chip '+(i[1]?'y':'n')+'">'+i[0]+'</span>'}).join('');$('fit').hidden=false}
+async function run(){
+ var b=$('go'),ph='пинг';b.disabled=true;['r-ping','r-jit','r-down','r-up'].forEach(function(i){$(i).textContent='–'});$('fit').hidden=true;gauge(0);
+ try{
+  $('vd').textContent='Измервам пинг…';$('nt').textContent='';mark('ping');var p=await ping();R.p=p.ping;
+  $('r-ping').textContent=Math.round(p.ping)+' ms';$('r-jit').textContent=Math.round(p.jitter)+' ms';
+  ph='изтегляне';$('vd').textContent='Измервам изтегляне…';mark('down');var d=await down();R.d=d;$('r-down').textContent=fm(d);
+  ph='качване';$('vd').textContent='Измервам качване…';mark('up');var u=await up();R.u=u;$('r-up').textContent=fm(u);
+  mark(null);gauge(d);var v=verdict(d);$('vd').textContent=v[0];$('nt').textContent=v[1];b.textContent='Тествай отново';
+  H.unshift({t:Date.now(),d:d,u:u,p:p.ping,j:p.jitter});save();fit();
+ }catch(e){mark(null);gauge(0);$('vd').textContent='Тестът не успя';$('nt').textContent='Не се свързах с тестовия сървър ('+ph+': '+((e&&e.message)||e)+'). Провери връзката и опитай пак.'}
+ b.disabled=false}
+$('go').addEventListener('click',run);
+document.querySelectorAll('.units button').forEach(function(b){b.addEventListener('click',function(){
+ unit=b.dataset.u;document.querySelectorAll('.units button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+ $('ul').textContent=unl();gauge(cur);if(R.d!=null)$('r-down').textContent=fm(R.d);if(R.u!=null)$('r-up').textContent=fm(R.u);renderHist()})});
+$('copy').addEventListener('click',function(){
+ var t='MPS тест: изтегляне '+fm(R.d)+', качване '+fm(R.u)+', пинг '+Math.round(R.p)+' ms';
+ try{navigator.clipboard.writeText(t);this.textContent='Копирано'}catch(e){this.textContent=t}});
+
+/* стабилност */
+$('stgo').addEventListener('click',async function(){
+ var b=this,N=30,res=[],bars=$('bars');b.disabled=true;bars.innerHTML='';
+ ['a-avg','a-mm','a-jit','a-loss'].forEach(function(i){$(i).textContent='…'});$('a-v').textContent='';
+ for(var i=0;i<N;i++){
+  var s=performance.now(),el=document.createElement('i');
+  try{await fetch(BASE+'__down?bytes=0&r='+Math.random(),{cache:'no-store'});var ms=performance.now()-s;res.push(ms);el.style.height=Math.min(ms/2,100)+'%';el.title=Math.round(ms)+' ms';if(ms>100)el.className='m'}
+  catch(e){res.push(null);el.className='x'}
+  bars.appendChild(el);await sleep(250)}
+ var ok=res.filter(function(x){return x!==null}),loss=(N-ok.length)/N*100;
+ if(!ok.length){['a-avg','a-mm','a-jit'].forEach(function(i){$(i).textContent='–'});$('a-loss').textContent='100%';$('a-v').textContent='Няма отговор от сървъра. Провери връзката.';b.disabled=false;return}
+ var avg=ok.reduce(function(a,c){return a+c},0)/ok.length,j=0;for(var k=1;k<ok.length;k++)j+=Math.abs(ok[k]-ok[k-1]);j/=Math.max(ok.length-1,1);
+ $('a-avg').textContent=Math.round(avg)+' ms';$('a-mm').textContent=Math.round(Math.min.apply(null,ok))+' / '+Math.round(Math.max.apply(null,ok));$('a-jit').textContent=Math.round(j)+' ms';$('a-loss').textContent=Math.round(loss)+'%';
+ $('a-v').textContent=loss>3||j>30?'Връзката се колебае. Ще усетиш засичане в игри и прекъсвания във видео разговори. Пробвай по-близо до рутера или с кабел.':avg>100?'Стабилна, но с висок пинг. За игри е по-бавна, за останалото става.':'Връзката е стабилна и бърза. Подходяща за игри и видео разговори.';
+ b.disabled=false});
+
+/* мрежа */
+async function loadNet(){
+ var box=$('ipinfo'),rows=[];
+ try{
+  var j=await (await fetch('https://ipwho.is/')).json();if(!j.success)throw 0;
+  rows=[['IP адрес',j.ip],['Доставчик',(j.connection&&(j.connection.isp||j.connection.org))||'–'],['Град',(j.city||'–')+', '+(j.region||'')],['Държава',j.country||'–'],['Часова зона',(j.timezone&&j.timezone.id)||'–'],['IP версия',j.type||'–']];
+ }catch(e){try{var k=await (await fetch('https://api.ipify.org?format=json')).json();rows=[['IP адрес',k.ip]]}catch(e2){rows=[['Грешка','Не успях да взема данните. Провери връзката.']]}}
+ box.innerHTML=rows.map(function(r){return'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');box.dataset.done=rows[0][0]==='Грешка'?'':'1';box.dataset.ip=rows[0][0]==='IP адрес'?rows[0][1]:'';
+ var c=navigator.connection,d=[['Браузър',navigator.userAgent.replace(/\).*/,')')],['Език',navigator.language],['Екран',screen.width+'×'+screen.height+' (×'+(window.devicePixelRatio||1)+')'],['Процесорни ядра',navigator.hardwareConcurrency||'–'],['Връзка (браузър)',c?(c.effectiveType+', ~'+c.downlink+' Mbps, '+c.rtt+' ms'):'не се предоставя'],['Режим',window.matchMedia('(prefers-color-scheme: dark)').matches?'тъмен':'светъл']];
+ $('devinfo').innerHTML=d.map(function(r){return'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join('')}
+$('cip').addEventListener('click',function(){var ip=$('ipinfo').dataset.ip;if(!ip)return;try{navigator.clipboard.writeText(ip);this.textContent='Копирано'}catch(e){this.textContent=ip}});
+
+/* DNS */
+async function ask(url,hdr){var s=performance.now(),r=await fetch(url,{headers:{accept:'application/dns-json'}});var j=await r.json();return{j:j,ms:performance.now()-s}}
+async function dns(){
+ var n=$('dom').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,''),t=$('dty').value,out=$('dres');
+ if(!n){out.textContent='Въведи домейн.';return}
+ out.innerHTML='<p class="empty">Питам DNS сървърите…</p>';
+ var q='name='+encodeURIComponent(n)+'&type='+t;
+ var rs=await Promise.all([ask('https://cloudflare-dns.com/dns-query?'+q).catch(function(){return null}),ask('https://dns.google/resolve?'+q).catch(function(){return null})]);
+ var main=rs[0]||rs[1];
+ if(!main){out.innerHTML='<p class="empty">Не успях да стигна до DNS сървърите.</p>';return}
+ var j=main.j,h='<div class="stats" style="margin:0 0 14px"><div class="stat"><span>Cloudflare 1.1.1.1</span><b>'+(rs[0]?Math.round(rs[0].ms)+' ms':'грешка')+'</b></div><div class="stat"><span>Google 8.8.8.8</span><b>'+(rs[1]?Math.round(rs[1].ms)+' ms':'грешка')+'</b></div></div>';
+ if(j.Status===3)h+='<p>Домейнът „'+esc(n)+'“ не съществува.</p>';
+ else if(!j.Answer||!j.Answer.length)h+='<p>Няма записи от тип '+t+' за „'+esc(n)+'“.</p>';
+ else h+='<div class="scroll"><table><tr><th>Име</th><th>Данни</th><th>TTL</th></tr>'+j.Answer.map(function(a){return'<tr><td>'+esc(a.name)+'</td><td>'+esc(a.data)+'</td><td>'+a.TTL+' s</td></tr>'}).join('')+'</table></div>';
+ out.innerHTML=h}
+$('dgo').addEventListener('click',dns);$('dom').addEventListener('keydown',function(e){if(e.key==='Enter')dns()});
+
+/* история */
+function renderHist(){
+ var b=$('hbox');
+ if(!H.length){b.innerHTML='<p class="empty">Още няма тестове. Пусни теста за скорост и резултатът ще се появи тук.</p>';return}
+ b.innerHTML='<div class="scroll"><table><tr><th>Кога</th><th>Изтегляне</th><th>Качване</th><th>Пинг</th></tr>'+H.slice(0,15).map(function(x){return'<tr><td>'+new Date(x.t).toLocaleString('bg-BG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</td><td>'+fm(x.d)+'</td><td>'+fm(x.u)+'</td><td>'+Math.round(x.p)+' ms</td></tr>'}).join('')+'</table></div>'}
+$('hclr').addEventListener('click',function(){H=[];save();renderHist()});
+
+function net(){var s=$('st');s.textContent=navigator.onLine?'Онлайн':'Офлайн';s.className='dot'+(navigator.onLine?'':' off')}
+window.addEventListener('online',net);window.addEventListener('offline',net);net();
+})();
+</script>
+</body>
+</html>
